@@ -1,0 +1,20 @@
+{
+  "name": "movie-recommendation-microfrontends",
+  "private": true,
+  "packageManager": "npm@11.13.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,discover,proxy -c cyan,magenta,yellow \"npm --workspace=web run dev\" \"npm --workspace=discover run dev\" \"npx microfrontends proxy apps/web/microfrontends.json --local-apps movie-recommend-web movie-recommend-discover\"",
+    "dev:web": "npm --workspace=web run dev",
+    "dev:discover": "npm --workspace=discover run dev",
+    "proxy": "npx microfrontends proxy apps/web/microfrontends.json --local-apps movie-recommend-web movie-recommend-discover",
+    "build": "turbo run build"
+  },
+  "devDependencies": {
+    "@vercel/microfrontends": "^1.0.0",
+    "concurrently": "^9.1.2",
+    "turbo": "^2.4.4"
+  }
+}

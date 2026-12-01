@@ -142,6 +142,7 @@ function show_details(movie_details,arr,movie_title,my_api_key,movie_id){
       'cast_bios':JSON.stringify(ind_cast.cast_bios),
       'cast_places':JSON.stringify(ind_cast.cast_places),
       'imdb_id':imdb_id,
+      'tmdb_id':movie_id,
       'poster':poster,
       'genres':my_genre,
       'overview':overview,

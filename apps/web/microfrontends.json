@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/microfrontends.json",
+  "version": "1",
+  "applications": {
+    "movie-recommend-web": {
+      "packageName": "web",
+      "development": {
+        "local": 3000,
+        "fallback": "movie-recommend-web.vercel.app"
+      }
+    },
+    "movie-recommend-discover": {
+      "packageName": "discover",
+      "development": {
+        "local": 3001
+      },
+      "routing": [
+        {
+          "group": "discover",
+          "paths": [
+            "/discover",
+            "/discover/:path*"
+          ]
+        }
+      ]
+    }
+  },
+  "options": {
+    "localProxyPort": 3024,
+    "disableOverrides": false
+  }
+}
